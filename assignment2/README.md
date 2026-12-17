@@ -36,6 +36,9 @@
 
 ---
 
+## 4. MongoDB Atlas Dashboard
+![Hotel Booking Demand Dashboard](./dashboard_assignment2.png)
+
 ## 3. Setup & Execution Order
 1. Import `hotel_bookings.csv` into `bdma_assignment2.raw_bookings` using MongoDB Compass.
 2. Run `scripts/01_clean_and_validate.js` in `mongosh` to create the cleaned `bookings` collection and indexes.
