@@ -34,4 +34,6 @@
 ## 5. Limitations
 - Geolocation CSV (~61 MB) was excluded to stay within MongoDB Atlas free-tier storage limits.
 - 775 orders have no associated line items (`items: []`), primarily canceled/unavailable orders.
-![Olist E-Commerce Dashboard](./assignment1/image.png)
+
+## 6. MongoDB Atlas Dashboard
+![Olist E-Commerce Dashboard](./dashboard_assignment1.png)
