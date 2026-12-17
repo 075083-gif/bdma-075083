@@ -25,6 +25,10 @@ Demonstrates document modelling (embedding vs. referencing), data cleaning, type
 
 ## Assignment 2 – Two Business Problems, Analysed With Queries
 
+### MongoDB Atlas Dashboard (Assignment 2)
+![Hotel Booking Demand Dashboard](./assignment2/dashboard_assignment2.png)
+
+
 **Domain:** Hospitality (Hotel Booking Demand Dataset)  
 **Source:** Kaggle — Hotel Booking Demand by Jesse Mostipak / Nuno Antonio et al. (`CC BY 4.0`)  
 **Period:** July 2015 – August 2017 (`119,390` raw bookings across City Hotel & Resort Hotel)  
