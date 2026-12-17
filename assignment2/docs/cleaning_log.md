@@ -1,0 +1,10 @@
+# Dataset Quality Checklist & Cleaning Log
+
+| Check | Pre-Cleaning Finding | Action Taken | Post-Cleaning Verification |
+| :--- | :--- | :--- | :--- |
+| **Source & Scope** | `119,390` records × `32` columns from Kaggle (`jessemostipak/hotel-booking-demand`, CC BY 4.0). July 2015 – Aug 2017. | Documented source, licence, and coverage in `README.md`. | Real-world PMS observations; no synthetic rows presented as real. |
+| **Meaning & Types** | CSV import stored some numeric/date fields inconsistently; `children` (4 nulls) and `country` (488 nulls). `agent` (16,340 nulls) & `company` (112,593 nulls) are valid absences. | Cast numerics/dates with `$convert`; imputed missing `children` to `0` and `country` to `"Unknown"`. | All analysis fields strongly typed in `bookings` collection. |
+| **Uniqueness & Duplicates** | `31,994` exact duplicate rows exist across all 32 columns. No unique `booking_id` exists in source. | Retained rather than blindly dropping, because hotel PMS exports legitimately repeat identical rows for multi-room/group bookings. | Documented as a limitation in `findings_and_limitations.md`. |
+| **Validity & Plausibility** | `1` row with `adr < 0` (`-6.38`); `1` extreme outlier with `adr > 1000` (`5,400.00`); `180` rows with `total_guests = 0`; `1,959` rows with `adr = 0`. | Removed strictly invalid rows (`adr < 0` or `total_guests = 0`). Flagged `adr > 1000` via `has_outlier_adr: true` instead of deleting. | `0` negative ADR rows; `0` zero-guest rows; `1` flagged outlier excluded from `$avg` ADR. |
+| **Undefined Categories** | `distribution_channel = "Undefined"` (`5` rows); `market_segment = "Undefined"` (`2` rows). | Excluded `"Undefined"` inside Problem 1 `$match` stage. | Clean segment rates with no distorted undefined bucket. |
+| **Fitness & Indexes** | Analytical queries filter/group by `hotel`, `distribution_channel`, and arrival month/year. | Created compound indexes `{ hotel: 1, distribution_channel: 1 }` and `{ arrival_date_year: 1, arrival_date_month: 1 }`. | Reconciled totals match cleaned collection counts. |
